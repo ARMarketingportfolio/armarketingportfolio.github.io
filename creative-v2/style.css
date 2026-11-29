@@ -53,3 +53,8 @@
 .group-head h3{font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.08;letter-spacing:-.05em;margin:1.4rem 0 1rem}
 .group-head p{margin:0;font-size:1.15rem;color:#bcbac7;line-height:1.6}
 @media(max-width:750px){.group-head{margin:3rem 0 1.5rem}}
+
+.questions.five{grid-template-columns:repeat(6,1fr)}.questions.five article{grid-column:span 2;min-height:0}.questions.five article:nth-child(n+4){grid-column:span 3}.questions.five article:nth-child(4):hover{background:#2c3324}.questions.five article:nth-child(5):hover{background:#29243b}.questions.five h3{margin-top:1.8rem}
+@media(max-width:1000px){.questions.five{grid-template-columns:1fr 1fr}.questions.five article,.questions.five article:nth-child(n+4){grid-column:span 1}.questions.five article:nth-child(5){grid-column:span 2}}
+@media(max-width:750px){.questions.five{grid-template-columns:1fr}.questions.five article:nth-child(5){grid-column:span 1}}
+.questions.five p{font-size:1.125rem;line-height:1.55}
