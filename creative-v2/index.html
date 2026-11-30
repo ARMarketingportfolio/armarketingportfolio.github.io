@@ -6,13 +6,16 @@
   <title>Andrea Riccardi | Creative Strategy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261129">
+  <link rel="stylesheet" href="style.css?v=20261130">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="header wrap"><a class="brand" href="#top">AR<span>.</span></a><nav aria-label="Main navigation"><a href="#thinking">How I work</a><a href="#work">The work</a></nav><a class="contact-link" href="mailto:ariccardi.marketing@gmail.com">Get in touch ↗</a></header>
   <main id="main">
     <section class="hero wrap" id="top"><div class="eyebrow"><span class="dot"></span> ANDREA RICCARDI · CREATIVE STRATEGIST</div><h1>Strategy and ideas,<br><span>from one senior brain.</span></h1><div class="hero-bottom"><p>Creative strategy with a paid media background. I start from customer research, turn it into angles and briefs, and use the ad results to decide what to make next.</p><a class="button" href="#thinking">See how I think <span>↘</span></a></div><div class="hero-index">CREATIVE STRATEGY / PAID MEDIA / CUSTOMER RESEARCH</div></section>
+    <section class="reelstrip" id="reels" aria-labelledby="rs-title"><div class="rs-head wrap"><span class="pill"><span class="pill-dot"></span>VIDEO ADS</span><h2 id="rs-title">Video ads, from script to result.</h2><p>Ads I scripted and briefed for Natulim in Italy and CGI-Green in the US. Tap the one in the middle to see the thinking behind it.</p></div>
+      <div class="rs-stage"><button class="rs-arrow rs-prev" type="button" aria-label="Previous ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rs-track" id="rs-track" aria-live="polite"></div><button class="rs-arrow rs-next" type="button" aria-label="Next ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="rs-foot"><span class="rs-caption" id="rs-caption"></span><a class="button button-outline rs-all" href="#work">See all the ads <span aria-hidden="true">→</span></a></div></section>
     <section class="thinking section wrap" id="thinking"><div class="section-top"><span>01 / HOW I WORK</span><span>FIVE STEPS</span></div><div class="intro"><h2>From a customer comment<br><span>to the next brief.</span></h2><p>This is the process I follow on every account. Each step answers one question before the next one starts.</p></div><div class="questions five"><article><span>01 / RESEARCH</span><h3>What did the customer actually experience?</h3><p>I read reviews, comments, surveys and support tickets, then check them against the ad data. I keep what someone said apart from what I think it means.</p></article><article><span>02 / ANGLE</span><h3>Which belief needs to change?</h3><p>An angle is the reason to buy, written as a shift: what the buyer thinks now and what they’d need to believe. I rank angles by business impact, evidence and whether we can prove the claim.</p></article><article><span>03 / CONCEPTS</span><h3>How else could we prove it?</h3><p>One angle can become a story, a side-by-side demo or a week-long trial. Each answers a different buyer question, so each test teaches something new. A new hook on the same video is a variation.</p></article><article><span>04 / BRIEF AND ROADMAP</span><h3>What do we make first?</h3><p>Every brief has the insight, the belief shift, the hypothesis, the proof we need on camera and the KPI. The roadmap says which idea gets the next slot and which one waits.</p></article><article><span>05 / TEST AND LEARN</span><h3>What would change the next brief?</h3><p>I set the comparison and the measure before spend goes in, usually new-customer CPA. Then I look at where the ad loses people, and that feeds the next round.</p></article></div><p class="system-note"><span>THE BACKLOG ↗</span> Every insight, angle and concept goes into one backlog with its evidence, status and result, so nothing found in research gets used once and forgotten.</p></section>
     <section class="work section wrap" id="work"><div class="section-top"><span>02 / THE WORK</span><span>ANGLE → CONCEPT → RESULT</span></div><div class="intro"><h2>The ads.<br><span>The thinking is behind each one.</span></h2><p>Natulim in Italy and CGI-Green in the US. Videos first, then statics. Open any ad to see why it was made and what it did.</p></div>
       <div class="group-head"><span class="pill"><span class="pill-dot"></span>VIDEO ADS</span><h3>Short-form video ads for Italy and the US.</h3><p>Each one tests an angle or a new way to prove it. Play them here, or open one to see the thinking and the result.</p></div>
@@ -151,6 +154,36 @@ dlg.querySelector(".cm-close").addEventListener("click",close);dlg.querySelector
 dlg.addEventListener("cancel",e=>{e.preventDefault();close()});dlg.addEventListener("click",e=>{if(e.target===dlg)close()});
 dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
 const h=location.hash.match(/^#case-(.+)$/);if(h){const i=C.findIndex(c=>c.id===h[1]);if(i>-1)open(i)}
+})();
+</script>
+<script>
+(()=>{const src=[...document.querySelectorAll("#work .reels:not(.reels-static) .reel")];const T=document.getElementById("rs-track");if(!src.length||!T)return;
+const cap=document.getElementById("rs-caption");const N=src.length;let a=0,inView=false,muted=true;
+const cards=src.map((r,i)=>{const v=r.querySelector("video"),poster=v.getAttribute("poster"),mp4=v.querySelector("source").getAttribute("src");
+ const t=r.querySelector(".reel-title").textContent,l=r.querySelector(".reel-label").textContent.replace(/^\d+\s*\/\s*/,"");
+ const c=document.createElement("div");c.className="rs-card";c.setAttribute("role","button");c.tabIndex=0;c.dataset.i=i;
+ c.innerHTML=`<video muted loop playsinline preload="none" poster="${poster}"><source src="${mp4}" type="video/mp4"></video><button class="rs-mute" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="x" d="M17 9l5 6M22 9l-5 6"/><path class="w" d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg></button><span class="rs-open">See the case ↗</span>`;
+ c.dataset.title=t;c.dataset.label=l;T.appendChild(c);return c});
+function layout(){const W=cards[0].offsetWidth,s1=.72,g=W<260?14:26;
+ cards.forEach((c,i)=>{let d=i-a;if(d>N/2)d-=N;if(d<-N/2)d+=N;const ad=Math.abs(d);
+  const sc=ad===0?1:Math.max(.5,s1-(ad-1)*.06);const x=ad===0?0:Math.sign(d)*(W/2+W*s1/2+g+(ad-1)*(W*.6+g*.6));
+  c.style.transform=`translateX(calc(-50% + ${x}px)) scale(${sc})`;c.style.zIndex=20-ad;c.style.opacity=ad>3?0:ad===3?.25:ad===2?.55:1;
+  c.classList.toggle("is-active",ad===0);c.classList.toggle("is-side",ad===1);c.style.pointerEvents=ad>2?"none":"";
+  c.setAttribute("aria-label",ad===0?`Open the case: ${c.dataset.title}`:`Show ad: ${c.dataset.title}`)});
+ cap.textContent=`${String(a+1).padStart(2,"0")} / ${String(N).padStart(2,"0")} · ${cards[a].dataset.label} · ${cards[a].dataset.title}`;play()}
+function play(){cards.forEach((c,i)=>{const v=c.querySelector("video");if(i===a&&inView){v.muted=muted;v.play().catch(()=>{v.muted=true;muted=true;sync();v.play().catch(()=>{})})}else{v.pause()}});sync()}
+function sync(){cards.forEach(c=>{const b=c.querySelector(".rs-mute");b.setAttribute("aria-label",muted?"Turn sound on":"Turn sound off");c.classList.toggle("sound",!muted)})}
+const go=i=>{a=(i+N)%N;layout()};
+cards.forEach((c,i)=>{c.addEventListener("click",e=>{if(e.target.closest(".rs-mute")){e.stopPropagation();muted=!muted;play();return}
+  if(i===a){src[i].querySelector(".reel-foot").click()}else go(i)});
+ c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.click()}})});
+document.querySelector(".rs-prev").addEventListener("click",()=>go(a-1));document.querySelector(".rs-next").addEventListener("click",()=>go(a+1));
+const st=document.querySelector(".rs-stage");st.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(a+1);if(e.key==="ArrowLeft")go(a-1)});
+let x0=null;T.addEventListener("pointerdown",e=>{x0=e.clientX});T.addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){go(a+(dx<0?1:-1))}});
+T.addEventListener("click",e=>{},true);
+new IntersectionObserver(es=>{inView=es[0].isIntersecting;play()},{threshold:.35}).observe(T);
+const dlg=document.getElementById("case-modal");if(dlg)dlg.addEventListener("close",()=>play());
+addEventListener("resize",layout);layout();
 })();
 </script>
 </body></html>
