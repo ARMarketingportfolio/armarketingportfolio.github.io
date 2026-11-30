@@ -87,3 +87,11 @@
 .rs-all{gap:1rem}
 @media(max-width:750px){.rs-stage{--rs-w:230px;margin-top:2rem}.rs-arrow{width:46px;height:46px;margin-top:-23px}.reelstrip{padding:2rem 0 3.5rem}}
 @media(prefers-reduced-motion:reduce){.rs-card{transition:none}}
+
+/* Contact: header button scrolls here; email shown + copy (2026-11-30) */
+.contact-link{font-size:1rem}
+.closing .email-line{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin:0 0 2rem;font-size:1.2rem}
+.closing .email-line a{color:var(--fg);text-decoration:none;border-bottom:1px solid #62616e}
+.copy-email{font:inherit;font-size:1rem;font-weight:600;color:#d2d1db;background:transparent;border:1px solid #62616e;border-radius:50px;padding:.5rem 1rem;cursor:pointer}
+.copy-email:hover{border-color:var(--purple);color:var(--purple)}
+.copy-email.done{border-color:#4ade80;color:#4ade80}
